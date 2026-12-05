@@ -3,101 +3,157 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pumpcoin · Bitcoin, in pump.fun format</title>
-<meta name="description" content="Hold Pumpcoin and you're mining. Every 10 minutes a block is found and its reward goes to one holder. 5% of every block is Satoshi's share, for the pump.fun team.">
+<title>Pumpcoin: A Peer-to-Peer Mining System for pump.fun</title>
+<meta name="description" content="Hold Pumpcoin and you're mining. Every 10 minutes a block is found and its reward goes to one holder. 5% of every block is Satoshi's share, set aside for the pump.fun team.">
+<meta property="og:title" content="Pumpcoin: A Peer-to-Peer Mining System for pump.fun">
+<meta property="og:description" content="Hold it and you're mining. A block every 10 minutes. 5% of every block goes to the pump.fun team.">
+<meta name="theme-color" content="#f2ede1">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav">
-  <a class="brand" href="#"><img src="assets/mark.svg" alt=""><span>Pumpcoin</span></a>
-  <nav class="links"><a href="#how">How it works</a><a href="#blocks">Blocks</a><a href="#satoshi">Satoshi's share</a></nav>
-  <div class="nav-r">
-    <a class="xbtn" id="xlink" target="_blank" rel="noopener" aria-label="Pumpcoin on X"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
-    <a class="ca soon" id="ca" target="_blank" rel="noopener" title="Open the chart"><span>CA</span><code id="caTxt">Soon</code></a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#"><img src="assets/mark.svg" alt="" width="30" height="30"><span>Pumpcoin</span></a>
+  <nav class="links"><a href="#mining">Mining</a><a href="#chain">Chain</a><a href="#halving">Halving</a><a href="#satoshi">Satoshi's share</a><a href="#blocks">Blocks</a></nav>
+  <div class="top-r">
+    <button class="ca" id="ca" type="button" title="Copy contract address"><span>CA</span><code id="caTxt">Launching soon</code></button>
+    <a class="xbtn" id="xlink" target="_blank" rel="noopener" aria-label="Pumpcoin on X"><svg viewBox="0 0 24 24" width="15" height="15"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+    <a class="btn btn-ink" id="buyTop" target="_blank" rel="noopener">Buy</a>
   </div>
 </header>
 
 <main>
-  <section class="hero">
-    <div class="hero-l">
-      <div class="eyebrow"><span class="dot"></span>The fork where Satoshi's coins go to pump</div>
-      <h1>Bitcoin,<br>in pump.fun format.</h1>
-      <p class="sub">Hold Pumpcoin and you're mining. Every 10 minutes a block is found and its reward goes to one holder. The bigger your bag, the more hashpower you have.</p>
-      <div class="cta">
-        <a class="btn btn-o" id="buy" target="_blank" rel="noopener">Buy Pumpcoin</a>
-        <a class="btn btn-g" href="#how">How mining works</a>
+  <!-- title page -->
+  <section class="title">
+    <p class="kicker reveal">A fork of Bitcoin &nbsp;·&nbsp; Live on Solana</p>
+    <h1 class="reveal">Pumpcoin: A <span class="nw">Peer-to-Peer</span> Mining System for pump.fun</h1>
+    <p class="authors reveal">
+      <span class="struck">Satoshi Nakamoto<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 50 6, 120 15, 198 8"/></svg></span>
+      <span class="hand">the pump.fun team</span>
+    </p>
+    <p class="meta reveal"><span>pumpcoin</span> &nbsp;·&nbsp; block height <b id="hTop">0</b></p>
+    <div class="abstract reveal">
+      <p><b>Abstract.</b> A purely peer-to-peer version of mining would let anyone earn blocks without rigs or electricity. We propose a coin where holding is mining: your share of the supply is your hashpower. Every ten minutes a block is found, and its reward (the coin's creator fees in SOL, plus a Pumpcoin subsidy that halves every 210 blocks) goes to one holder, chosen at random in proportion to hashpower. Five percent of every block is Satoshi's share, set aside for the pump.fun team.</p>
+    </div>
+    <div class="cta reveal">
+      <a class="btn btn-btc" id="buy" target="_blank" rel="noopener">Buy Pumpcoin</a>
+      <a class="btn btn-line" href="#mining">Read how mining works</a>
+    </div>
+  </section>
+
+  <!-- the live miner, printed as a black plate -->
+  <section class="plate" id="miner">
+    <div class="plate-l">
+      <div class="plate-h"><span>§1&nbsp; The next block</span><span class="live"><i></i><em id="liveTxt">Mining</em></span></div>
+      <div class="clock" id="clock">10:00</div>
+      <div class="rule"><div class="fill" id="barFill"></div><div class="ticks"></div></div>
+      <dl class="kv">
+        <div><dt>Height</dt><dd id="hNext">#0</dd></div>
+        <div><dt>Era</dt><dd id="era">1</dd></div>
+        <div><dt>Subsidy</dt><dd id="sub">–</dd></div>
+        <div><dt>Next halving</dt><dd id="halv">210 blocks</dd></div>
+      </dl>
+    </div>
+    <div class="plate-r">
+      <div class="feed-h"><span>nonce <b id="nonce">0</b></span><span>best <b id="best">–</b></span></div>
+      <ol class="feed" id="feed" aria-hidden="true"></ol>
+      <p class="feed-note">Your browser, hashing for fun. The real winner is picked from a Solana blockhash.</p>
+    </div>
+  </section>
+
+  <!-- Figure 1 -->
+  <figure class="fig fig-chain" id="chain">
+    <div class="chain-scroll"><div class="chain" id="chainRow"></div></div>
+    <figcaption><b>Figure 1:</b> The chain. Newest block first. Each block points back to the one before it, and each winner is chosen from that block's seed.</figcaption>
+  </figure>
+
+  <!-- ledger -->
+  <section class="ledger">
+    <div><span>Blocks mined</span><b id="sBlocks">0</b></div>
+    <div><span>Paid to miners</span><b id="sPaid">0</b><small>SOL</small></div>
+    <div><span>Miners</span><b id="sMiners">0</b></div>
+    <div class="sat"><span>Satoshi's share</span><b id="sSat">0</b><small>SOL</small></div>
+  </section>
+
+  <!-- §2 mining -->
+  <section class="sec" id="mining">
+    <div class="sec-text">
+      <h2><span>2.</span> Mining</h2>
+      <p>Every wallet holding at least <b>100,000</b> Pumpcoin is a miner. There is no machine to run and nothing to sign up for. Hashpower is simply your share of all the coins held by miners, so a bigger bag finds more blocks.</p>
+      <p>At the end of every ten minutes, the block producer reads every holder, takes a fresh Solana blockhash as the seed, and computes <code>sha256(seed | height)</code>. That number lands somewhere on the line of all hashpower; whoever owns that stretch of the line wins the block.</p>
+      <p>Pools and the bonding curve can't mine. If a block has nothing to pay it is empty, and its fees roll into the next one.</p>
+      <form class="check" id="cform">
+        <label for="caddr">Am I mining?</label>
+        <div class="check-row"><input id="caddr" placeholder="Paste a Solana wallet address" spellcheck="false" autocomplete="off"><button class="btn btn-ink" type="submit">Check</button></div>
+        <p class="cres" id="cres" aria-live="polite"></p>
+      </form>
+    </div>
+    <figure class="fig fig-hash">
+      <div class="hp" id="hp"><div class="hp-bar" id="hpBar"></div><div class="needle" id="needle"><i></i></div></div>
+      <div class="hp-axis"><span>0</span><span>all hashpower</span><span>100%</span></div>
+      <p class="hp-cap" id="hpCap"></p>
+      <figcaption><b>Figure 2:</b> Hashpower. Each stretch is one miner, sized by their bag. The needle shows where the latest block's seed landed.</figcaption>
+    </figure>
+  </section>
+
+  <!-- §3 halving -->
+  <section class="sec" id="halving">
+    <div class="sec-text">
+      <h2><span>3.</span> Halving</h2>
+      <p>Bitcoin pays miners a new-coin subsidy that halves every 210,000 blocks. Pumpcoin does the same, sped up: every <b>210 blocks</b> (about 35 hours) a new era begins and the block subsidy halves.</p>
+      <p>The subsidy is paid in Pumpcoin from the coin's first buy, which sits in the block wallet and is sized to last forever, the same way Bitcoin's 21 million does. On top of it, every block also pays the creator fees it collected, in SOL. Those don't halve: as long as people trade, miners get paid.</p>
+    </div>
+    <figure class="fig fig-halv">
+      <svg id="halvSvg" viewBox="0 0 560 300" role="img" aria-label="Block subsidy by era, halving every 210 blocks"></svg>
+      <figcaption><b>Figure 3:</b> Block subsidy by era. The orange step is the era we're in now.</figcaption>
+    </figure>
+  </section>
+
+  <!-- §4 satoshi -->
+  <section class="satoshi" id="satoshi">
+    <div class="epigraph">
+      <blockquote><p>"I support the fork where all satoshi coins go to the pump fun team"</p><cite>@based16z</cite></blockquote>
+      <blockquote class="reply"><p>"who's building this"</p><cite>@a1lon9</cite></blockquote>
+    </div>
+    <div class="sat-body">
+      <h2><span>4.</span> Satoshi's share</h2>
+      <p>Satoshi mined around a million bitcoin, about five percent of all there will ever be, and never moved it. Pumpcoin is the fork where those coins go to pump. <b>Five percent of every block</b>, SOL and Pumpcoin alike, is paid to its own wallet and held for the pump.fun team until <a href="https://x.com/a1lon9" target="_blank" rel="noopener">@a1lon9</a> claims it.</p>
+      <div class="vault">
+        <div class="vault-row"><span>Held for</span><b>the pump.fun team</b></div>
+        <div class="vault-row"><span>Balance</span><b><em id="satBal">0</em> SOL<i id="satTok"></i></b></div>
+        <div class="vault-row"><span>Status</span><b class="unclaimed">Unclaimed</b></div>
+        <a class="vault-addr" id="satAddr" target="_blank" rel="noopener"></a>
       </div>
     </div>
-    <div class="hero-r">
-      <div class="mine">
-        <div class="mine-h"><span>Next block</span><span class="live"><i></i>Mining</span></div>
-        <div class="clock" id="clock">--:--</div>
-        <div class="bar"><div id="barFill"></div></div>
-        <dl class="kv">
-          <div><dt>Height</dt><dd id="hNext">#0</dd></div>
-          <div><dt>Era</dt><dd id="era">1</dd></div>
-          <div><dt>Next halving</dt><dd id="halv">210 blocks</dd></div>
-        </dl>
-      </div>
-    </div>
   </section>
 
-  <section class="chain-wrap">
-    <div class="chain" id="chain"></div>
-  </section>
-
-  <section class="stats" id="stats">
-    <div class="st"><span>Blocks mined</span><b id="sBlocks">0</b></div>
-    <div class="st"><span>Paid to miners</span><b id="sPaid">0 <i>SOL</i></b></div>
-    <div class="st"><span>Miners</span><b id="sMiners">0</b></div>
-    <div class="st st-s"><span>Satoshi's share</span><b id="sSat">0 <i>SOL</i></b></div>
-  </section>
-
-  <section class="check">
-    <div class="check-in">
-      <h3>Am I mining?</h3>
-      <form id="cform"><input id="caddr" placeholder="Paste your Solana wallet address" spellcheck="false" autocomplete="off"><button class="btn btn-o" type="submit">Check</button></form>
-      <p class="cres" id="cres"></p>
-    </div>
-  </section>
-
-  <section class="how" id="how">
-    <div class="sec-h"><h2>How mining works</h2><p>Bitcoin's rules, run on a pump.fun coin. No rigs, no electricity. Your bag is your hashpower.</p></div>
-    <ol class="steps">
-      <li><b>01</b><h4>Hold = mine</h4><p>Every wallet holding at least 100,000 Pumpcoin is a miner. Hashpower is your share of all mining wallets.</p></li>
-      <li><b>02</b><h4>A block every 10 minutes</h4><p>Each block's reward is the coin's creator fees from those 10 minutes. One miner wins it, picked at random, weighted by hashpower.</p></li>
-      <li><b>03</b><h4>Halvings, like Bitcoin</h4><p>Every 210 blocks a new era starts and the block subsidy halves. Fees keep paying miners forever.</p></li>
-    </ol>
-    <p class="fine">Pools and the bonding curve can't mine. If a block's reward is under 0.001 SOL it's empty and rolls into the next one. Every pick is seeded by a Solana blockhash written in the block, so anyone can check it: <code>sha256(seed | height)</code>.</p>
-  </section>
-
-  <section class="sat" id="satoshi">
-    <div class="sat-l">
-      <div class="eyebrow">Satoshi's share</div>
-      <h2>5% of every block goes to the pump.fun team.</h2>
-      <p>Satoshi mined about 5% of all bitcoin and never moved it. In Pumpcoin, that 5% of every block goes to the pump.fun team instead. It waits in its own wallet until <a href="https://x.com/a1lon9" target="_blank" rel="noopener">@a1lon9</a> comes to claim it.</p>
-      <a class="addr" id="satAddr" target="_blank" rel="noopener"></a>
-    </div>
-    <blockquote class="quote">
-      <p>"I support the fork where all satoshi coins go to the pump fun team"</p>
-      <cite>@based16z</cite>
-      <p class="reply">"who's building this"</p>
-      <cite>@a1lon9</cite>
-    </blockquote>
-  </section>
-
+  <!-- §5 blocks -->
   <section class="blocks" id="blocks">
-    <div class="sec-h"><h2>Latest blocks</h2><p id="bcount"></p></div>
-    <div class="table" id="btable"></div>
+    <div class="blocks-h"><h2><span>5.</span> Blocks</h2><p id="bcount"></p></div>
+    <div class="table-wrap"><table class="tbl" id="btable"></table></div>
+  </section>
+
+  <section class="refs">
+    <h3>References</h3>
+    <ol>
+      <li>S. Nakamoto, "Bitcoin: A Peer-to-Peer Electronic Cash System," <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener">bitcoin.org/bitcoin.pdf</a>, 2008.</li>
+      <li>@based16z, on the fork where Satoshi's coins go to the pump.fun team, <a href="https://x.com/based16z" target="_blank" rel="noopener">x.com/based16z</a>, 2026.</li>
+      <li>@a1lon9, "who's building this," <a href="https://x.com/a1lon9" target="_blank" rel="noopener">x.com/a1lon9</a>, 2026.</li>
+    </ol>
   </section>
 </main>
 
-<footer class="foot"><span>Pumpcoin · Bitcoin, in pump.fun format</span><span>Block wallet <a id="blkAddr" target="_blank" rel="noopener"></a></span></footer>
+<footer class="foot">
+  <div class="foot-l"><img src="assets/mark.svg" alt="" width="22" height="22"><span>Pumpcoin</span></div>
+  <div class="foot-r"><span>Block wallet <a id="blkAddr" target="_blank" rel="noopener"></a></span><span>Satoshi wallet <a id="satAddr2" target="_blank" rel="noopener"></a></span></div>
+</footer>
 
+<div class="toast" id="toast" role="status"></div>
 <script src="config.js"></script>
 <script src="app.js"></script>
 </body>

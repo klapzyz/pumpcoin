@@ -9,7 +9,7 @@ window.PUMPCOIN = {
   GENESIS: 0,               // set at launch: the first 10-minute mark after the coin goes live
   INTERVAL: 600,            // seconds per block, like Bitcoin
   HALVING: 210,             // blocks per halving era (Bitcoin uses 210,000)
-  SUBSIDY0: 0,              // SOL subsidy per block in era 0, halves each era (0 = fees only)
+  SUBSIDY0: 0,              // Pumpcoin subsidy per block in era 1 (set at launch from the launch buy), halves each era
   RESERVE: 0.01,            // SOL kept in the block wallet for tx fees
   SATOSHI_BPS: 500,         // 5% of every block -> Satoshi's share (Satoshi mined ~5% of all BTC)
   MIN_HOLD: 100000,         // tokens needed to mine (0.01% of supply)
