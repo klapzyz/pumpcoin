@@ -2,7 +2,7 @@
 window.PUMPCOIN = {
   MINT: '',
   DECIMALS: 6,
-  SITE: 'https://klapzyz.github.io/pumpcoin',
+  SITE: 'https://pumpcoin.xyz',
   X: '',                   // the project's X link (set when the account exists)
   BLOCK_WALLET: 'HXpHJTb3ZXjgwfGZnQ1s43Z7jybqCTjSJ9zqPBog4166',     // receives creator fees, pays miners
   SATOSHI_WALLET: 'DBWXs91jjFUeqFrUwZVdQLco42s1PL4Nya53cGkxDVvV',   // Satoshi's share, held for the pump.fun team
